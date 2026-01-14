@@ -1,0 +1,510 @@
+<!-- templates/chatbot.html -->
+<style>
+    /* Main Container */
+    .chatbot-container {
+        position: fixed !important;
+        bottom: 30px; /* Adjusted for better spacing */
+        right: 30px;  /* Adjusted for better spacing */
+        z-index: 999999 !important; /* Extremely high z-index to ensure it's above everything */
+        font-family: 'Inter', sans-serif; /* Match homepage font */
+        
+    }
+
+    /* New Square Button Style */
+    .chatbot-button {
+        width: 60px; /* Square dimensions */
+        height: 60px;
+        border-radius: 12px; /* Square with rounded corners */
+        background: linear-gradient(135deg, #4A6CF7 0%, #3056D3 100%); /* Primary gradient */
+        color: white;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(74, 108, 247, 0.4); /* Match homepage glow */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px; /* Icon size */
+        transition: all 0.3s ease;
+        z-index: 1000000 !important; /* Even higher for the button */
+    }
+
+    .chatbot-button:hover {
+        transform: scale(1.1); /* Subtle scaling on hover */
+        box-shadow: 0 6px 25px rgba(74, 108, 247, 0.6); /* Enhanced shadow on hover */
+    }
+
+    /* Chat Window */
+    .chatbot-window {
+        width: 380px; /* Slightly wider */
+        height: 520px; /* Slightly taller */
+        background: white;
+        border-radius: 16px; /* Match homepage card style */
+        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15); /* Stronger shadow for depth */
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        animation: fadeInSlideUp 0.4s ease-out forwards; /* New animation */
+        position: absolute; /* Positioned relative to container */
+        bottom: 80px; /* Position it above the button */
+        right: 0;
+        z-index: 1000000 !important; /* High z-index for the window too */
+       
+    }
+
+    @keyframes fadeInSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    /* Header */
+    .chatbot-header {
+        background: linear-gradient(135deg, #4A6CF7 0%, #3056D3 100%); /* Gradient header */
+        color: white;
+        padding: 20px; /* More padding */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .chatbot-title {
+        font-weight: 700; /* Bold */
+        font-size: 18px; /* Larger text */
+        letter-spacing: 0.2px; /* Slightly spaced */
+    }
+
+    .chatbot-close {
+        background: rgba(255, 255, 255, 0.2); /* Semi-transparent close button */
+        border: none;
+        color: white;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        font-size: 18px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+    }
+
+    .chatbot-close:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Messages Area */
+    .chatbot-messages {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        background: #F8FAFF; /* Light blue background matching hero */
+        display: flex;
+        flex-direction: column; /* Stack messages vertically */
+    }
+
+    /* Message Styling */
+    .message {
+        margin-bottom: 18px; /* Increased spacing */
+        max-width: 85%; /* Slightly wider bubbles */
+        animation: messageAppear 0.2s ease-out; /* Animation for new messages */
+    }
+
+    @keyframes messageAppear {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .user-message {
+        align-self: flex-end; /* Align user messages to the right */
+    }
+
+    .bot-message {
+        align-self: flex-start; /* Align bot messages to the left */
+    }
+
+    /* Bubble Styles */
+    .message-bubble {
+        padding: 14px 18px; /* More generous padding */
+        border-radius: 18px 18px 8px 18px; /* Asymmetric corners */
+        font-size: 15px; /* Slightly larger text */
+        line-height: 1.5;
+        word-wrap: break-word;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+    }
+
+    .user-bubble {
+        background: linear-gradient(135deg, #4A6CF7 0%, #3056D3 100%); /* Primary gradient */
+        color: white;
+    }
+
+    .bot-bubble {
+        background: white; /* White background */
+        color: #637381; /* Body color from homepage */
+        border: 1px solid #E5E7EB; /* Light border */
+    }
+
+    /* Input Area */
+    .chatbot-input {
+        display: flex;
+        padding: 18px 20px; /* Padding matching messages */
+        background: white; /* White background */
+        border-top: 1px solid #E5E7EB; /* Light border */
+    }
+
+    .chatbot-input input {
+        flex: 1;
+        padding: 14px 20px; /* Generous padding */
+        border: 1px solid #E5E7EB; /* Light border */
+        border-radius: 10px; /* Rounded corners */
+        outline: none;
+        font-size: 15px;
+        transition: border-color 0.3s;
+        background-color: #F9FAFB; /* Very light background */
+    }
+
+    .chatbot-input input:focus {
+        border-color: #4A6CF7; /* Focus color matches primary */
+        box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.1); /* Focus ring */
+    }
+
+    .chatbot-input button {
+        background: linear-gradient(135deg, #4A6CF7 0%, #3056D3 100%); /* Primary gradient */
+        color: white;
+        border: none;
+        border-radius: 10px; /* Match input */
+        width: 46px;
+        height: 46px;
+        margin-left: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        transition: transform 0.2s;
+    }
+
+    .chatbot-input button:hover {
+        transform: scale(1.05);
+    }
+
+    /* Typing Indicator */
+    .typing-indicator {
+        display: none;
+        padding: 14px 18px;
+        background: white; /* Match bot bubble */
+        border: 1px solid #E5E7EB;
+        border-radius: 18px 18px 8px 18px; /* Same as bot bubble */
+        color: #637381; /* Body color */
+        font-size: 14px;
+        margin-bottom: 18px;
+        align-self: flex-start; /* Align left like bot message */
+        width: fit-content;
+    }
+
+    .typing-indicator span {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #4A6CF7; /* Primary color dots */
+        border-radius: 50%;
+        margin: 0 3px;
+        animation: bounce 1.4s infinite ease-in-out both;
+    }
+
+    .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+    .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+    @keyframes bounce {
+        0%, 80%, 100% { transform: scale(0.8); opacity: 0.6; }
+        40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* Link styling */
+    .message-bubble a {
+        color: #4A6CF7 !important; /* Primary link color */
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .message-bubble a:hover {
+        text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .chatbot-container {
+            bottom: 20px;
+            right: 20px;
+        }
+        .chatbot-window {
+            width: 340px;
+            height: 460px;
+            bottom: 70px;
+        }
+        .chatbot-button {
+            width: 56px;
+            height: 56px;
+            font-size: 22px;
+        }
+        .message-bubble { font-size: 14px; padding: 12px 16px; }
+        .chatbot-title { font-size: 16px; }
+    }
+
+    @media (max-width: 480px) {
+        .chatbot-container {
+            bottom: 15px;
+            right: 15px;
+        }
+        .chatbot-window {
+            width: 300px;
+            height: 420px;
+            bottom: 65px;
+        }
+        .chatbot-button {
+            width: 52px;
+            height: 52px;
+            font-size: 20px;
+        }
+        .chatbot-input input { padding: 12px 16px; font-size: 14px; }
+        .chatbot-input button { width: 42px; height: 42px; }
+        .message-bubble { font-size: 13px; padding: 10px 14px; }
+    }
+</style>
+
+<div class="chatbot-container">
+    <!-- Square Button with Icon -->
+    <button class="chatbot-button" id="chatbotToggle">
+        <i class="fas fa-robot"></i> <!-- Font Awesome Robot Icon -->
+    </button>
+
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <div class="chatbot-title">AI Assistant</div>
+            <button class="chatbot-close" id="chatbotClose">&times;</button>
+        </div>
+
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-bubble bot-bubble">
+                    Hello! I'm your AI assistant. How can I help you today?
+                </div>
+            </div>
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Type your message..." autocomplete="off">
+            <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatbotClose = document.getElementById('chatbotClose');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotSend = document.getElementById('chatbotSend');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        // Load chat history from sessionStorage
+        let chatHistory = JSON.parse(sessionStorage.getItem('chatHistory')) || [];
+        let chatMessagesHTML = sessionStorage.getItem('chatMessagesHTML') || '';
+
+        // Restore messages if they exist
+        if (chatMessagesHTML) {
+            chatbotMessages.innerHTML = chatMessagesHTML;
+        }
+
+        // Function to save chat state
+        function saveChatState() {
+            sessionStorage.setItem('chatHistory', JSON.stringify(chatHistory));
+            sessionStorage.setItem('chatMessagesHTML', chatbotMessages.innerHTML);
+        }
+
+        // Check if user just came back to site (not a refresh)
+        const lastVisit = sessionStorage.getItem('lastVisitTime');
+        const now = Date.now();
+
+        if (lastVisit && (now - parseInt(lastVisit)) > 300000) { // 5 minutes = 300000ms
+            // User has been away for more than 5 minutes, clear chat
+            sessionStorage.removeItem('chatHistory');
+            sessionStorage.removeItem('chatMessagesHTML');
+            chatHistory = [];
+            chatbotMessages.innerHTML = '<div class="message bot-message"><div class="message-bubble bot-bubble">Hello! I\'m your AI assistant. How can I help you today?</div></div>';
+        }
+
+        // Update last visit time
+        sessionStorage.setItem('lastVisitTime', now.toString());
+
+        // Toggle chatbot
+        chatbotToggle.addEventListener('click', function() {
+            chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
+            if (chatbotWindow.style.display === 'flex') {
+                chatbotInput.focus();
+            }
+        });
+
+        // Close chatbot
+        chatbotClose.addEventListener('click', function() {
+            chatbotWindow.style.display = 'none';
+        });
+
+        // Send message on button click
+        chatbotSend.addEventListener('click', sendMessage);
+
+        // Send message on Enter key
+        chatbotInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (!message) return;
+
+            // Add user message to chat
+            addMessage(message, 'user');
+            chatbotInput.value = '';
+
+            // Show typing indicator
+            typingIndicator.style.display = 'block';
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+            // Send message to server (REAL FUNCTIONALITY RESTORED)
+            fetch('/chatbot/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken') // Ensure CSRF token is included
+                },
+                body: JSON.stringify({
+                    message: message,
+                    history: chatHistory
+                })
+            })
+            .then(response => response.json()) // Expecting JSON response from Django
+            .then(data => {
+                typingIndicator.style.display = 'none';
+                if (data.success) { // Assuming your Django view returns {success: true, response: "..."}
+                    addMessage(data.response, 'bot');
+
+                    // Update chat history
+                    chatHistory.push({type: 'human', content: message});
+                    chatHistory.push({type: 'ai', content: data.response});
+
+                    // Save chat state
+                    saveChatState();
+                } else {
+                    // Handle errors returned by the backend
+                    addMessage(data.error || 'Sorry, I encountered an error. Please try again.', 'bot');
+                }
+            })
+            .catch(error => {
+                typingIndicator.style.display = 'none';
+                console.error('Fetch Error:', error);
+                // Handle network errors or other issues
+                addMessage('Sorry, there was a network issue. Please try again.', 'bot');
+            });
+        }
+
+
+        function addMessage(content, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = `message-bubble ${sender}-bubble`;
+
+            // Process content for links and line breaks
+            const processedContent = processContent(content);
+            bubbleDiv.innerHTML = processedContent;
+
+            messageDiv.appendChild(bubbleDiv);
+            chatbotMessages.appendChild(messageDiv);
+
+            // Scroll to bottom after the element is added to DOM
+            // Use setTimeout to ensure layout is updated
+           setTimeout(() => {
+                messageDiv.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 0);
+        }
+
+        function processContent(content) {
+            // Convert markdown-style links to HTML links that open in same tab
+            let processed = content.replace(/\[([^\]]+)\]\(([^)]+)\)/g,
+                '<a href="$2" onclick="event.preventDefault(); window.location.href=\'$2\';" style="color: #4A6CF7; text-decoration: none; cursor: pointer;">$1</a>');
+            // Convert newlines to line breaks
+            processed = processed.replace(/\n/g, '<br>');
+            return processed;
+        }
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // Handle navigation events to preserve chat
+        window.addEventListener('beforeunload', function() {
+            // Save chat state before leaving
+            saveChatState();
+        });
+
+        // Handle page show events (when user navigates back)
+        window.addEventListener('pageshow', function() {
+            // Restore chat if it exists
+            const savedHistory = JSON.parse(sessionStorage.getItem('chatHistory')) || [];
+            const savedMessages = sessionStorage.getItem('chatMessagesHTML');
+
+            if (savedMessages) {
+                chatbotMessages.innerHTML = savedMessages;
+                chatHistory = savedHistory;
+            }
+        });
+
+        // Handle anchor clicks to open links in same tab while keeping chat
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'A' && e.target.closest('.chatbot-window')) {
+                e.preventDefault();
+                const href = e.target.getAttribute('href');
+                if (href) {
+                    window.location.href = href;
+                }
+            }
+        });
+
+        // No need for scroll adjustment - using high z-index instead
+    });
+</script>

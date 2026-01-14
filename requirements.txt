@@ -1,0 +1,7 @@
+Django
+langchain
+langchain-core
+langchain-groq
+requests
+pillow
+

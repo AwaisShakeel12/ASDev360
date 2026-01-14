@@ -1,0 +1,1580 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/asltd.svg' %}">
+    <title>ASDev360 | Website & AI Solutions</title>
+
+  <link rel="icon" href="favicon.ico"><link href="style.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  
+
+
+<style>
+  
+  .hero-box{
+    
+            background: radial-gradient(circle, rgba(74, 108, 247, 0.4) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+  }
+  .box-2{
+
+    margin-top: 50px;
+
+  }
+
+  .about-box{
+
+     background: radial-gradient(circle, rgba(74, 108, 247, 0.4) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+
+  }
+
+  .project-box{
+
+  }
+
+  .team-box{
+
+  }
+
+  .service-box{
+   
+
+     background: radial-gradient(circle, rgba(74, 108, 247, 0.4) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+
+  }
+
+  .price-box{
+
+  }
+
+  .feedback-box{
+
+     background: radial-gradient(circle, rgba(74, 108, 247, 0.4) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+
+  }
+
+  .client-stats-box{
+
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* ===== Services Section ===== */
+.services-section {
+  padding: 100px 20px;
+  background: radial-gradient(circle, rgba(74,108,247,0.25) 0%, rgba(255,255,255,0) 70%);
+}
+
+.services-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.services-header h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.services-header p {
+  color: #64748b;
+  margin-top: 10px;
+}
+
+/* ===== Desktop Table ===== */
+.services-table-wrapper {
+  max-width: 1200px;
+  margin: auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+  overflow: hidden;
+}
+
+.services-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.services-table th {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #fff;
+  padding: 22px;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+
+.services-table td {
+  padding: 18px;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.services-table tr.highlight td {
+  font-weight: 700;
+  color: #4f46e5;
+}
+
+/* ===== Mobile Cards ===== */
+.services-mobile {
+  max-width: 700px;
+  margin: auto;
+  display: grid;
+  gap: 30px;
+}
+
+.service-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.service-card h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #4f46e5;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.service-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.service-card li {
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+  color: #334155;
+}
+
+.service-card li:last-child {
+  border-bottom: none;
+}
+
+/* ===== Visibility Control ===== */
+.desktop-only { display: block; }
+.mobile-only { display: none; }
+
+@media (max-width: 768px) {
+  .desktop-only { display: none; }
+  .mobile-only { display: grid; }
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.site-logo {
+  height: 40px;   /* navbar-safe size */
+  width: auto;
+}
+
+.site-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: 0.4px;
+}
+
+/* Dark mode support */
+.dark .site-name {
+  color: #ffffff;
+}
+
+/* Sticky navbar (on scroll) */
+.hh .site-logo {
+  height: 32px;
+}
+
+.hh .site-name {
+  font-size: 18px;
+}
+
+/* ===== About Agency Section ===== */
+.about-agency-box {
+  background: radial-gradient(circle, rgba(74, 108, 247, 0.25) 0%, rgba(255,255,255,0) 70%);
+}
+
+.about-image-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+  text-align: center;
+}
+
+.about-product-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* ===== About Agency Mobile Fix ===== */
+@media (max-width: 768px) {
+  .about-agency-box .tc.wf.gg.qq {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .about-agency-box .jn\/2 {
+    width: 100%;
+  }
+
+  .about-agency-box h2 {
+    font-size: 26px;
+    line-height: 1.3;
+  }
+
+  .about-agency-box p {
+    font-size: 15px;
+  }
+
+  .about-agency-box ul li {
+    font-size: 14px;
+  }
+
+  .about-image-card {
+    padding: 18px;
+  }
+
+  .about-product-image {
+    max-width: 100%;
+  }
+
+  .about-agency-box a.ek {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-agency-box h2 {
+    font-size: 22px;
+  }
+
+  .about-agency-box p {
+    font-size: 14px;
+  }
+
+  .about-agency-box ul {
+    margin-top: 16px;
+  }
+
+  .about-agency-box ul li {
+    padding: 6px 0;
+  }
+}
+  
+</style>
+
+</head>
+  
+  
+  <body
+    x-data="{ page: 'home', 'darkMode': true, 'stickyMenu': false, 'navigationOpen': false, 'scrollTop': false }"
+    x-init="
+         darkMode = JSON.parse(localStorage.getItem('darkMode'));
+         $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
+    :class="{'b eh': darkMode === true}"
+  >
+    <!-- ===== Header Start ===== -->
+    <header
+  class="g s r vd ya cj"
+  :class="{ 'hh sm _k dj bl ll' : stickyMenu }"
+  @scroll.window="stickyMenu = (window.pageYOffset > 20) ? true : false"
+>
+  <div class="bb ze ki xn 2xl:ud-px-0 oo wf yf i">
+    <div class="vd to/4 tc wf yf">
+      
+      <a href="/" class="site-brand">
+      <img src="{% static 'images/asltd.svg' %}" alt="ASDev360 Logo"  class="site-logo">
+      <span class="site-name">ASDev360</span>
+    </a>
+
+
+      <!-- Hamburger Toggle BTN -->
+      <button class="po rc" @click="navigationOpen = !navigationOpen">
+        <span class="rc i pf re pd">
+          <span class="du-block h q vd yc">
+            <span class="rc i r s eh um tg te rd eb ml jl dl" :class="{ 'ue el': !navigationOpen }"></span>
+            <span class="rc i r s eh um tg te rd eb ml jl fl" :class="{ 'ue qr': !navigationOpen }"></span>
+            <span class="rc i r s eh um tg te rd eb ml jl gl" :class="{ 'ue hl': !navigationOpen }"></span>
+          </span>
+          <span class="du-block h q vd yc lf">
+            <span class="rc eh um tg ml jl el h na r ve yc" :class="{ 'sd dl': !navigationOpen }"></span>
+            <span class="rc eh um tg ml jl qr h s pa vd rd" :class="{ 'sd rr': !navigationOpen }"></span>
+          </span>
+        </span>
+      </button>
+      <!-- Hamburger Toggle BTN -->
+    </div>
+
+    <div
+      class="vd wo/4 sd qo f ho oo wf yf"
+      :class="{ 'd hh rm sr td ud qg ug jc yh': navigationOpen }"
+    >
+      <nav>
+        <ul class="tc _o sf yo cg ep">
+          <li><a href="#home" class="xl" :class="{ 'mk': page === 'home' }">Home</a></li>
+          <li><a href="#features" class="xl">Features</a></li>
+          <li><a href="#services" class="xl">Services</a></li>
+          <li><a href="#project" class="xl">Projects</a></li>
+          
+       
+        </ul>
+      </nav>
+
+      <div class="tc wf ig pb no">
+        <div class="pc h io pa ra" :class="navigationOpen ? '!-ud-visible' : 'd'">
+          <label class="rc ab i">
+            <input type="checkbox" :value="darkMode" @change="darkMode = !darkMode" class="pf vd yc uk h r za ab" />
+            <!-- Icon Sun -->
+            <svg :class="{ 'wn' : page === 'home', 'xh' : page === 'home' && stickyMenu }" class="th om" width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.0908 18.6363C10.3549 18.6363 8.69 17.9467 7.46249 16.7192C6.23497 15.4916 5.54537 13.8268 5.54537 12.0908C5.54537 10.3549 6.23497 8.69 7.46249 7.46249C8.69 6.23497 10.3549 5.54537 12.0908 5.54537C13.8268 5.54537 15.4916 6.23497 16.7192 7.46249C17.9467 8.69 18.6363 10.3549 18.6363 12.0908C18.6363 13.8268 17.9467 15.4916 16.7192 16.7192C15.4916 17.9467 13.8268 18.6363 12.0908 18.6363ZM12.0908 16.4545C13.2481 16.4545 14.358 15.9947 15.1764 15.1764C15.9947 14.358 16.4545 13.2481 16.4545 12.0908C16.4545 10.9335 15.9947 9.8236 15.1764 9.00526C14.358 8.18692 13.2481 7.72718 12.0908 7.72718C10.9335 7.72718 9.8236 8.18692 9.00526 9.00526C8.18692 9.8236 7.72718 10.9335 7.72718 12.0908C7.72718 13.2481 8.18692 14.358 9.00526 15.1764C9.8236 15.9947 10.9335 16.4545 12.0908 16.4545ZM10.9999 0.0908203H13.1817V3.36355H10.9999V0.0908203ZM10.9999 20.8181H13.1817V24.0908H10.9999V20.8181ZM2.83446 4.377L4.377 2.83446L6.69082 5.14828L5.14828 6.69082L2.83446 4.37809V4.377ZM17.4908 19.0334L19.0334 17.4908L21.3472 19.8046L19.8046 21.3472L17.4908 19.0334ZM19.8046 2.83337L21.3472 4.377L19.0334 6.69082L17.4908 5.14828L19.8046 2.83446V2.83337ZM5.14828 17.4908L6.69082 19.0334L4.377 21.3472L2.83446 19.8046L5.14828 17.4908ZM24.0908 10.9999V13.1817H20.8181V10.9999H24.0908ZM3.36355 10.9999V13.1817H0.0908203V10.9999H3.36355Z" fill=""/>
+            </svg>
+            <!-- Icon Sun -->
+            <img class="xc nm" src="{% static 'images/icon-moon.svg' %}" alt="Moon" />
+          </label>
+        </div>
+
+        <a href="#support" :class="{ 'hh/[0.15]' : page === 'home', 'sh' : page === 'home' && stickyMenu }" class="lk gh dk rg tc wf xf _l gi hi">Support</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+    <!-- ===== Header End ===== -->
+
+    <main>
+      <!-- ===== Hero Start ===== -->
+      <section id="home" class="gj do ir hj sp jr i pg  hero-box">
+        <!-- Hero Images -->
+        <div class="xc fn zd/2 2xl:ud-w-187.5 bd 2xl:ud-h-171.5 h q r">
+          <img src="{% static 'images/shape-01.svg' %}" alt="shape" class="xc 2xl:ud-block h t -ud-left-[10%] ua" />
+          <img src="{% static 'images/shape-02.svg' %}" alt="shape" class="xc 2xl:ud-block h u p va" />
+          <img src="{% static 'images/shape-03.svg' %}" alt="shape" class="xc 2xl:ud-block h v w va" />
+          <img src="{% static 'images/shape-04.svg' %}" alt="shape" class="h q r" />
+          <img style="height: 600px; width: 600px; margin-top: 60px;" src="{% static 'images/hero1.png' %}" alt="Woman" class="h q r ua" />
+        </div>
+
+        <!-- Hero Content -->
+        <div  class="bb ze ki xn 2xl:ud-px-0">
+          <div class="tc _o">
+            <div class="animate_left jn/2">
+              <h1 class="fk vj zp or kk wm wb">We Build Scalable Websites & Intelligent AI Solutions</h1>
+              <p class="fq">
+                We deliver full-stack web development and AI-powered applications using modern frameworks and best practices to create secure, scalable, and maintainable digital solutions.
+              </p>
+
+              <div class="tc tf yo zf mb">
+               
+            <a
+              href="https://wa.me/923079098545?text=Hello%20ASDev360%20Team,%0A%0AI%20am%20interested%20in%20building%20a%20Website%20or%20AI-based%20solution.%0A%0AI%20would%20like%20to%20get%20more%20information%20and%20discuss%20my%20requirements.%0A%0APlease%20let%20me%20know%20the%20next%20steps.%0A%0AThank%20you."
+              target="_blank"
+              class="ek jk lk gh gi hi rg ml il vc _d _l"
+            >
+              Contact Now!
+            </a>
+
+
+
+                <span class="tc sf">
+                  <a href="#" class="inline-block ek xj kk wm">Your Businees Need Website</a>
+                  <span class="inline-block">Low Cost AI Solutions</span>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+      </section>
+{% include 'chatbot.html' %}
+      <!-- ===== Hero End ===== -->
+
+      <!-- ===== Small Features Start ===== -->
+      <section id="features" class="box-2">
+        <div class="bb ze ki yn 2xl:ud-px-12.5">
+          <div class="tc uf zo xf ap zf bp mq">
+            <!-- Small Features Item -->
+            <div class="animate_top kn to/3 tc cg oq">
+              <div class="tc wf xf cf ae cd rg mh">
+                <img src="{% static 'images/icon-01.svg' %}" alt="Icon" />
+              </div>
+              <div>
+                <h4 class="ek yj go kk wm xb">24/7 Support</h4>
+                <p>We Support Our Clients 24/7 With Advanace AI.</p>
+              </div>
+            </div>
+            
+            <!-- Small Features Item -->
+            <div class="animate_top kn to/3 tc cg oq">
+              <div class="tc wf xf cf ae cd rg nh">
+                <img src="{% static 'images/icon-02.svg' %}" alt="Icon" />
+              </div>
+              <div>
+                <h4 class="ek yj go kk wm xb">Take Ownership</h4>
+                <p>Work With True Heart.</p>
+              </div>
+            </div>
+
+            <!-- Small Features Item -->
+            <div class="animate_top kn to/3 tc cg oq">
+              <div class="tc wf xf cf ae cd rg oh">
+                <img src="{% static 'images/icon-03.svg' %}" alt="Icon" />
+              </div>
+              <div>
+                <h4 class="ek yj go kk wm xb">Team Work</h4>
+                <p>Skilled Team</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== Small Features End ===== -->
+
+      <!-- ===== About Start ===== -->
+      <section id="about" class="ji gp uq 2xl:ud-py-35 pg about-box">
+        <div class="bb ze ki xn wq">
+          <div class="tc wf gg qq">
+            <!-- About Images -->
+            <div class="animate_left xc gn gg jn/2 i">
+              <div>
+                <img src="{% static 'images/shape-05.svg' %}" alt="Shape" class="h -ud-left-5 x" />
+                <img src="{% static 'images/about-01.png' %}" alt="About" class="ib" />
+                <img src="{% static 'images/about-02.png' %}" alt="About" />
+              </div>
+              <div>
+                <img src="{% static 'images/shape-06.svg' %}" alt="Shape" />
+                <img src="{% static 'images/about-03.png' %}" alt="About" class="ob gb" />
+                <img src="{% static 'images/shape-07.svg' %}" alt="Shape" class="bb" />
+              </div>
+            </div>
+
+            <!-- About Content -->
+            <div class="animate_right jn/2">
+              <h4 class="ek yj mk gb">Why Choose Us</h4>
+              <h2 class="fk vj zp pr kk wm qb">We Make Our customers happy by giving Best services.</h2>
+              <p class="uo">Quality Work - Low Price - Free Sub Domain - Hosting - Continues Support.</p>
+
+              <a href="https://www.youtube.com/watch?v=xcJtL7QggTI" data-fslightbox class="vc wf hg mb">
+                <span class="tc wf xf be dd rg i gh ua">
+                  <span class="nf h vc yc vd rg gh qk -ud-z-1"></span>
+                  <img src="{% static 'images/icon-play.svg' %}" alt="Play" />
+                </span>
+                <span class="kk">SEE HOW WE WORK</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== About End ===== -->
+
+      <!-- about work -->
+
+      <!-- ===== About Us (Agency) Start ===== -->
+      <section id="about-agency" class="pg ji gp uq about-agency-box">
+        <div class="bb ze ki xn 2xl:ud-px-0">
+          <div class="tc wf gg qq items-center">
+
+            <!-- Left Content -->
+            <div class="animate_left jn/2">
+              <h4 class="ek yj mk gb">Who We Are</h4>
+
+              <h2 class="fk vj zp pr kk wm qb">
+                We Build Custom Websites & AI Solutions for Real Businesses
+              </h2>
+
+              <p class="uo">
+                ASDev360 is a software agency focused on building clean, scalable, and fully custom-coded
+                websites and AI solutions. We help startups, local businesses, and companies bring their
+                ideas to life using modern technologies.
+              </p>
+
+              <p class="uo">
+                Every project is built with the latest modern AI frameworks to ensure performance, security, and long-term
+                growth.
+              </p>
+
+              <ul class="tc sf bg ob fb mt-6">
+                <li>Custom-coded websites</li>
+                <li>AI Chatbots, Agents & Automation</li>
+                <li>Low Price With Quality Solutions</li>
+ 
+              </ul>
+
+              <div class="mt-8">
+                <a
+                  href="https://www.toolsmaverick.cloud"
+                  target="_blank"
+                  class="ek jk lk gh gi hi rg ml il vc _l"
+                >
+                  View Our Product – ToolsMaverick
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Image -->
+            <div class="animate_right jn/2 i">
+              <div class="about-image-card">
+                <img
+                  src="{% static 'images/toolsmaverick.png' %}"
+                  alt="ToolsMaverick Product"
+                  class="about-product-image"
+                />
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+<!-- ===== About Us (Agency) End ===== -->
+
+
+      <!-- about work end -->
+
+
+            <!-- ===== Projects Start ===== -->
+      <section id="project" class="pg pj vp mr oj wp nr project-box">
+        <!-- Section Title Start -->
+        <div
+          x-data="{ sectionTitle: `We Offer Great Affordable Premium Prices.`, sectionTitleText: `It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using.`}"
+        >
+          <div class="animate_top bb ze rj ki xn vq">
+    <h2
+            x-text="sectionTitle"
+            class="fk vj pr kk wm on/5 gq/2 bb _b"
+    >
+    </h2>
+    <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+</div>
+
+
+        </div>
+        <!-- Section Title End -->
+
+        <div class="bb ze ki xn 2xl:ud-px-0 jb" x-data="{filterTab: 1}">
+          <!-- Project Tab -->
+          <div
+            class="projects-tab _e bb tc uf wf xf cg rg hh rm vk xm si ti fc"
+          >
+            <button
+              data-filter="*"
+              @click="filterTab = 1"
+              :class="{ 'gh lk' : filterTab === 1 }"
+              class="project-tab-btn ek rg ml il vi mi"
+            >
+              All Projects
+            </button>
+            <button
+              data-filter=".web"
+              @click="filterTab = 2"
+              :class="{ 'gh lk' : filterTab === 2 }"
+              class="project-tab-btn ek rg ml il vi mi"
+            >
+              Web Development
+            </button>
+            <button
+              data-filter=".ai"
+              @click="filterTab = 3"
+              :class="{ 'gh lk' : filterTab === 3 }"
+              class="project-tab-btn ek rg ml il vi mi"
+            >
+              AI Solutions
+            </button>
+          </div>
+
+          <!-- Projects item wrapper -->
+          <div class="projects-wrapper tc -ud-mx-5">
+            <div class="project-sizer"></div>
+            
+            <!-- Web Development Projects -->
+            {% for project in web_projects %}
+            <div class="project-item wi fb vd jn/2 to/3 web">
+              <div class="c i pg sg z-1">
+                <img src="{{ project.image.url }}" alt="{{ project.title }}" />
+
+                <div 
+                  class="h s r df nl kl im tc sf wf xf vd yc sg al hh/20 z-10"
+                >
+                  <h4 class="ek tj kk hc">{{ project.title }}</h4>
+                  <p>{{ project.about }}</p>
+                  <a
+                    class="c tc wf xf ie ld rg _g dh ml il ph jm km jc"
+                    href="{{project.link}}"
+                  >
+                    <svg class="th lm ml il" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M10.4763 6.16664L6.00634 1.69664L7.18467 0.518311L13.6663 6.99998L7.18467 13.4816L6.00634 12.3033L10.4763 7.83331H0.333008V6.16664H10.4763Z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+
+            <!-- AI Projects -->
+            {% for project in ai_projects %}
+            <div class="project-item wi fb vd jn/2 to/3 ai">
+              <div class="c i pg sg z-1">
+                <img src="{{ project.image.url }}" alt="{{ project.title }}" />
+
+                <div 
+                  class="h s r df nl kl im tc sf wf xf vd yc sg al hh/20 z-10"
+                >
+                  <h4 class="ek tj kk hc">{{ project.title }}</h4>
+                  <p>{{ project.about }}</p>
+                  <a
+                    class="c tc wf xf ie ld rg _g dh ml il ph jm km jc"
+                    href="#"
+                  >
+                    <svg class="th lm ml il" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M10.4763 6.16664L6.00634 1.69664L7.18467 0.518311L13.6663 6.99998L7.18467 13.4816L6.00634 12.3033L10.4763 7.83331H0.333008V6.16664H10.4763Z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+
+          </div>
+        </div>
+      </section>
+      <!-- ===== Projects End ===== -->
+
+
+ 
+
+      <!-- ===== Services Start ===== -->
+      <section id="services" class="lj tp kr service-box">
+        <!-- Section Title Start -->
+        <div    x-data="{ sectionTitle: `We Offer The Best Quality Service for You`, sectionTitleText: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. In convallis tortor eros. Donec vitae tortor lacus. Phasellus aliquam ante in maximus.`}">
+          <div class="animate_top bb ze rj ki xn vq" >
+          <h2 style="padding-top: 100px;"
+            x-text="sectionTitle"
+            class="fk vj pr kk wm on/5 gq/2 bb _b">
+          </h2>
+          <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+      </div>
+
+
+        </div>
+        <!-- Section Title End -->
+
+        <div class="bb ze ki xn yq mb en">
+          <div class="wc qf pn xo ng">
+            <!-- Service Item -->
+            <div class="animate_top sg oi pi zq ml il am cn _m">
+              <img src="{% static 'images/icon-04.svg' %}" alt="Icon" />
+              <h4 class="ek zj kk wm nb _b">Website Development</h4>
+              <p>Complete Website</p>
+            </div>
+
+            <!-- Service Item -->
+            <div class="animate_top sg oi pi zq ml il am cn _m">
+              <img src="{% static 'images/icon-05.svg' %}" alt="Icon" />
+              <h4 class="ek zj kk wm nb _b">AI Applications</h4>
+              <p>Powerfull AI Powerd Application.</p>
+            </div>
+
+            <!-- Service Item -->
+            <div class="animate_top sg oi pi zq ml il am cn _m">
+              <img src="{% static 'images/icon-06.svg' %}" alt="Icon" />
+              <h4 class="ek zj kk wm nb _b">AI Agents</h4>
+              <p>AI Automations - AI Handel Businees</p>
+            </div>
+
+            <!-- Service Item -->
+            <div class="animate_top sg oi pi zq ml il am cn _m">
+              <img src="{% static 'images/icon-07.svg' %}" alt="Icon" />
+              <h4 class="ek zj kk wm nb _b">Speed Optimized</h4>
+              <p>Fully Optimzied For Fast Loading & Seo Optimzied.</p>
+            </div>
+
+            <!-- Service Item -->
+            <div class="animate_top sg oi pi zq ml il am cn _m">
+              <img src="{% static 'images/icon-05.svg' %}" alt="Icon" />
+              <h4 class="ek zj kk wm nb _b">Fully Customizable</h4>
+              <p>Fully Custome Website & AI For Businees .</p>
+            </div>
+
+            <!-- Service Item -->
+            <div class="animate_top sg oi pi zq ml il am cn _m">
+              <img src="{% static 'images/icon-06.svg' %}" alt="Icon" />
+              <h4 class="ek zj kk wm nb _b">ChatBots</h4>
+              <p>Fully Fast AI Powerd Chatbots.</p>
+            </div>
+          </div>
+        </div>
+
+</section>
+
+  
+
+
+
+
+
+    <!-- ===== Services Section ===== -->
+<section id="services" class="services-section">
+
+  <!-- Section Title -->
+  <div class="services-header">
+    <h2>What We Offer!</h2>
+    <p>High-quality websites and AI solutions built for performance, scale, and growth.</p>
+  </div>
+
+  <!-- ================= DESKTOP TABLE ================= -->
+  <div class="services-table-wrapper desktop-only">
+    <table class="services-table">
+      <thead>
+        <tr>
+          <th>Business Sites</th>
+          <th>Local Business</th>
+          <th>AI Applications</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>E-commerce Sites</td>
+          <td>Restaurant Websites</td>
+          <td>AI Chatbots</td>
+        </tr>
+        <tr>
+          <td>Corporate Websites</td>
+          <td>Hotel Website</td>
+          <td>AI Agents</td>
+        </tr>
+        <tr>
+          <td>Blog Sites</td>
+          <td>Shop & Store Webiste</td>
+          <td>AI Tools & Applications</td>
+        </tr>
+        <tr>
+          <td>Portfolio Sites</td>
+          <td>Real Estate Websites</td>
+          <td>AI Analytics</td>
+        </tr>
+        <tr>
+          <td>Landing Pages</td>
+          <td>Salon & Spa Sites</td>
+          <td>AI Assistants</td>
+        </tr>
+        <tr>
+          <td>Tool Site</td>
+          <td>Hostital & Clinic Websites</td>
+          <td>AI Automation</td>
+        </tr>
+        <tr>
+          <td>Students Projects</td>
+          <td>Travel Agencies Site</td>
+          <td>AI Content Generators</td>
+        </tr>
+        <tr class="highlight">
+          <td>Custom Web Solutions</td>
+          <td>Local Business Apps</td>
+          <td>AI Integrations</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ================= MOBILE COLUMN CARDS ================= -->
+  <div class="services-mobile mobile-only">
+
+    <div class="service-card">
+      <h3>Business Sites</h3>
+      <ul>
+        <li>E-commerce Sites</li>
+        <li>Corporate Websites</li>
+        <li>Blog Sites</li>
+        <li>Portfolio Sites</li>
+        <li>Landing Pages</li>
+        <li>Tools Site</li>
+        <li>Student Projects</li>
+        <li><strong>Custom Web Solutions</strong></li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <h3>Local Business</h3>
+      <ul>
+        <li>Restaurant Websites</li>
+        <li>Hotel Websites</li>
+        <li>Shop & Store Website</li>
+        <li>Real Estate Websites</li>
+        <li>Salon & Spa Sites</li>
+        <li>School & Institue Site</li>
+        <li>Law Firm Websites</li>
+        <li>Hospital & Clinic Websites</li>
+        <li><strong>Local Business Apps</strong></li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <h3>AI Applications</h3>
+      <ul>
+        <li>AI Chatbots</li>
+        <li>AI Agents</li>
+        <li>AI Tools & Application</li>
+        <li>AI Analytics</li>
+        <li>AI Assistants</li>
+        <li>AI Content Generators</li>
+        <li>AI Automation</li>
+        <li><strong>AI Integrations</strong></li>
+      </ul>
+    </div>
+
+  </div>
+
+</section>
+<!-- ===== Services Section End ===== -->
+
+
+
+
+    <!-- table end -->
+
+
+  
+      <!-- ===== Services End ===== -->
+
+      <!-- ===== Pricing Table Start ===== -->
+      <section  id="price" x-data="setup()" class="i pg fh rm ji gp uq price-box">
+        <!-- Bg Shapes -->
+        <img src="{% static 'images/shape-06.svg' %}" alt="Shape" class="h aa y" />
+        <img src="{% static 'images/shape-03.svg' %}" alt="Shape" class="h ca u" />
+        <img src="{% static 'images/shape-07.svg' %}" alt="Shape" class="h w da ee" />
+        <img src="{% static 'images/shape-12.svg' %}" alt="Shape" class="h p s" />
+        <img src="{% static 'images/shape-13.svg' %}" alt="Shape" class="h r q" />
+
+        <!-- Section Title Start -->
+        <div
+          x-data="{ sectionTitle: `We Offer Great Affordable Premium Prices.`, sectionTitleText: `It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using.`}"
+        >
+          <div class="animate_top bb ze rj ki xn vq">
+    <h2
+            x-text="sectionTitle"
+            class="fk vj pr kk wm on/5 gq/2 bb _b"
+    >
+    </h2>
+    <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+</div>
+
+
+        </div>
+        <!-- Section Title End -->
+
+        <!-- Pricing switcher -->
+        <div class="tc wf xf jb og">
+         
+        </div>
+
+        <!-- Pricing Table -->
+        <div class="bb ze i va ki xn yq bc">
+
+                <div class="bb ze i va ki xn yq bc">
+          <div class="wc qf pn xo jg">
+            <!-- Pricing Item 1 -->
+            <div class="animate_top rj sg hh sm vk xm hi nj oj">
+              <h4 class="wj kk wm fb">Basic Website</h4>
+
+              <div class="tc wf xf kg cc">
+                <h2 class="fk _j kk wm">10 - 15k</h2>
+                <span class="sc ak kk wm"> PKR</span>
+              </div>
+
+              <p class="ur dc">Basic Site</p>
+
+              <!-- Button -->
+              <a
+                href="https://wa.me/923079098545?text=Hello%20I%20am%20interested%20in%20your%20Basic%20Website%20Plan.%0A%0APlan%3A%20Basic%20Website%0APrice%3A%2010%20-%2015k%20PKR%0AFeatures%3A%0A-%20Landing%20Page%20or%20Portfolio%0A-%202-5%20Pages%20Website%0A-%20Student%20Project%0A-%20Free%20Sub%20Domain%20%26%20Hosting%0ATimeline%3A%202-5%20Days%0A%0APlease%20share%20more%20details."
+                target="_blank"
+                class="ek rg lk ml il gi ri mh tl"
+              >
+                Contact Now!
+              </a>
+
+              <!-- Features -->
+              <ul class="tc sf bg ob fb">
+                <li>Landing Pages & Portfolio</li>
+                <li>Simple Site 2-5 Pages</li>
+                <li>Student Projects</li>
+                <li>Free Sub Domain & Hosting </li>
+            
+              </ul>
+
+              <p class="kk wm">2-5 Days Time</p>
+            </div>
+
+            <!-- Pricing Item 2 -->
+            <div class="animate_top rj sg hh sm vk xm hi nj oj">
+              <h4 class="wj kk wm fb">Business Plan</h4>
+
+              <div class="tc wf xf kg cc">
+                <h2 class="fk _j kk wm">20 - 40k</h2>
+                <span class="sc ak kk wm"> PKR</span>
+              </div>
+
+              <p class="ur dc">Medium to Large Site</p>
+
+              <!-- Button -->
+              <a
+                  href="https://wa.me/923079098545?text=Hello%20I%20want%20to%20discuss%20your%20Business%20Plan.%0A%0APlan%3A%20Business%20Website%0APrice%3A%2020%20-%2040k%20PKR%0AFeatures%3A%0A-%20E-Commerce%20Store%0A-%20Tools%20Website%0A-%20Blogging%20Website%0A-%20Free%20Sub%20Domain%20%26%20Hosting%0A-%20Paid%20Hosting%20On%20Demand%0ATimeline%3A%2010-15%20Days%0A%0AKindly%20guide%20me%20further."
+                  target="_blank"
+                  class="ek rg lk ml il gi ri gh sl"
+                >
+                  Contact Now!
+              </a>
+
+
+              <!-- Features -->
+              <ul class="tc sf bg ob fb">
+                <li>E-Commerce Store</li>
+                <li>Tools Site</li>
+                <li>Blogging Site</li>
+                <li>Free Sub Domain & Hosting </li>
+                <li>Paid Hosting On Demand</li>
+              </ul>
+
+              <p class="kk wm">10- 15 day time</p>
+            </div>
+
+            <!-- Pricing Item 3 -->
+            <div class="animate_top rj sg hh sm vk xm hi nj oj">
+              <h4 class="wj kk wm fb">AI & Powerful Features</h4>
+
+              <div class="tc wf xf kg cc">
+                <h2 class="fk _j kk wm">20 - 50k</h2>
+                <span class="sc ak kk wm"> PKR</span>
+              </div>
+
+              <p class="ur dc">Advance AI Applications</p>
+
+              <!-- Button -->
+              <a
+                href="https://wa.me/923079098545?text=Hello%20I%20am%20interested%20in%20your%20AI%20%26%20Powerful%20Features%20Plan.%0A%0APlan%3A%20AI%20Applications%0APrice%3A%2020%20-%2050k%20PKR%0AFeatures%3A%0A-%20AI%20Applications%0A-%20AI%20Agents%20%26%20Chatbots%0A-%20AI%20Integrations%0A-%20AI%20Automation%0A-%20Paid%20Hosting%20On%20Demand%0ATimeline%3A%2015-20%20Days%0A%0AI%20would%20like%20to%20discuss%20this%20project."
+                target="_blank"
+                class="ek rg lk ml il gi ri mh tl"
+              >
+                Contact Now!
+              </a>
+
+
+              <!-- Features -->
+              <ul class="tc sf bg ob fb">
+                <li>AI Applications</li>
+                <li>AI Agents & Chatbots</li>
+                <li>AI Integrations</li>
+                <li>AI Automation</li>
+                <li>Paid Hosting On Demand</li>
+              </ul>
+
+              <p class="kk wm">15 - 20 days Time</p>
+            </div>
+          </div>
+        </div>
+        
+        </div>
+      </section>
+      <!-- ===== Pricing Table End ===== -->
+
+
+
+      <!-- ===== feedback Start ===== -->
+
+      <section class="hj rp hr feedback-box">
+  <!-- Section Title Start -->
+  <div x-data="{ sectionTitle: `Client’s Testimonials`, sectionTitleText: `What Our Clients Say About Us.`}">
+    <div class="animate_top bb ze rj ki xn vq">
+      <h2
+        style="padding-top: 100px;"
+        x-text="sectionTitle"
+        class="fk vj pr kk wm on/5 gq/2 bb _b"
+      ></h2>
+      <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+    </div>
+  </div>
+  <!-- Section Title End -->
+
+  <div class="bb ze ki xn ar">
+    <div class="animate_top jb cq">
+      <!-- Slider main container -->
+      <div class="swiper testimonial-01">
+
+        <!-- Wrapper (DO NOT BREAK THIS) -->
+        <div class="swiper-wrapper">
+
+          <!-- Testimonial 1 -->
+          <div class="swiper-slide">
+            <div class="i hh rm sg vk xm bi qj">
+              <span class="rc je md/2 gh xg h q r"></span>
+              <span class="rc je md/2 mh yg h q p"></span>
+
+              <div class="tc sf rn tn un zf dp">
+                <img class="bf" style="height: 200px; width: 200px;" src="{% static 'images/user.png' %}" alt="User" />
+
+                <div>
+                  <img src="{% static 'images/icon-quote.svg' %}" alt="Quote" />
+                  <p class="ek ik xj _p kc fb">
+                    It was really an amazing experience to work with ASTech360. Impressed with work quality and support.
+                  </p>
+
+                  <div class="tc yf vf">
+                    <div>
+                      <span class="rc ek xj kk wm zb">Zuraiz</span>
+                      <span class="rc">Founder – TechAuraHub</span>
+                    </div>
+
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="swiper-slide">
+            <div class="i hh rm sg vk xm bi qj">
+              <span class="rc je md/2 gh xg h q r"></span>
+              <span class="rc je md/2 mh yg h q p"></span>
+
+              <div class="tc sf rn tn un zf dp">
+                <img class="bf" style="height: 200px; width: 200px;" src="{% static 'images/user.png' %}" alt="User" />
+
+                <div>
+                  <img src="{% static 'images/icon-quote.svg' %}" alt="Quote" />
+                  <p class="ek ik xj _p kc fb">
+                    Building ToolsMaverick has been a journey of solving real problems with clean code and smart AI solutions.
+                  </p>
+
+                  <div class="tc yf vf">
+                    <div>
+                      <span class="rc ek xj kk wm zb">Awais Shakeel</span>
+                      <span class="rc">Founder – ToolsMaverick</span>
+                    </div>
+
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="swiper-slide">
+            <div class="i hh rm sg vk xm bi qj">
+              <span class="rc je md/2 gh xg h q r"></span>
+              <span class="rc je md/2 mh yg h q p"></span>
+
+              <div class="tc sf rn tn un zf dp">
+                <img class="bf" style="height: 200px; width: 200px;" src="{% static 'images/user.png' %}" alt="User" />
+
+                <div>
+                  <img src="{% static 'images/icon-quote.svg' %}" alt="Quote" />
+                  <p class="ek ik xj _p kc fb">
+                    Very professional experience. Fast delivery, excellent communication, and top-quality results.
+                  </p>
+
+                  <div class="tc yf vf">
+                    <div>
+                      <span class="rc ek xj kk wm zb">Muhammad Moin</span>
+                      <span class="rc">Business Client</span>
+                    </div>
+
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 4 -->
+          <div class="swiper-slide">
+            <div class="i hh rm sg vk xm bi qj">
+              <span class="rc je md/2 gh xg h q r"></span>
+              <span class="rc je md/2 mh yg h q p"></span>
+
+              <div class="tc sf rn tn un zf dp">
+                <img class="bf" style="height: 200px; width: 200px;" src="{% static 'images/user.png' %}" alt="User" />
+
+                <div>
+                  <img src="{% static 'images/icon-quote.svg' %}" alt="Quote" />
+                  <p class="ek ik xj _p kc fb">
+                    Great support even after delivery. Requirements were understood clearly and implemented perfectly.
+                  </p>
+
+                  <div class="tc yf vf">
+                    <div>
+                      <span class="rc ek xj kk wm zb">Muhammad Umair</span>
+                      <span class="rc">Startup Founder</span>
+                    </div>
+
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- END swiper-wrapper -->
+
+        <!-- Navigation -->
+        <div class="tc wf xf fg jb">
+          <div class="swiper-button-prev c tc wf xf ie ld rg _g dh pf ml vr hh rm tl zm rl ym">
+            <svg class="th lm" width="14" height="14" viewBox="0 0 14 14">
+              <path d="M3.52366 7.83336L7.99366 12.3034L6.81533 13.4817L0.333663 7.00002L6.81533 0.518357L7.99366 1.69669L3.52366 6.16669L13.667 6.16669L13.667 7.83336L3.52366 7.83336Z"/>
+            </svg>
+          </div>
+
+          <div class="swiper-button-next c tc wf xf ie ld rg _g dh pf ml vr hh rm tl zm rl ym">
+            <svg class="th lm" width="14" height="14" viewBox="0 0 14 14">
+              <path d="M10.4763 6.16664L6.00634 1.69664L7.18467 0.518311L13.6663 6.99998L7.18467 13.4816L6.00634 12.3033L10.4763 7.83331H0.333008V6.16664H10.4763Z"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+      </section>
+
+
+      <!-- ===== Feedback End ===== -->
+
+      <!-- ===== Counter Start ===== -->
+      <section class="i pg qh rm ji hp client-stats-box">
+        <img src="{% static 'images/shape-11.svg' %}" alt="Shape" class="of h ga ha ke" />
+        <img src="{% static 'images/shape-07.svg' %}" alt="Shape" class="h ia o ae jf" />
+        <img src="{% static 'images/shape-14.svg' %}" alt="Shape" class="h ja ka" />
+        <img src="{% static 'images/shape-15.svg' %}" alt="Shape" class="h q p" />
+
+        <div class="bb ze i va ki xn br">
+          <div class="tc uf sn tn xf un gg">
+            <div class="animate_top me/5 ln rj">
+              <h2 class="gk vj zp or kk wm hc">2</h2>
+              <p class="ek bk aq">Global Brands</p>
+            </div>
+            <div class="animate_top me/5 ln rj">
+              <h2 class="gk vj zp or kk wm hc">73</h2>
+              <p class="ek bk aq">Happy Clients</p>
+            </div>
+            <div class="animate_top me/5 ln rj">
+              <h2 class="gk vj zp or kk wm hc">3</h2>
+              <p class="ek bk aq">Winning Award</p>
+            </div>
+            <div class="animate_top me/5 ln rj">
+              <h2 class="gk vj zp or kk wm hc">36</h2>
+              <p class="ek bk aq">Local Brands</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== Counter End ===== -->
+
+      <!-- ===== Clients Start ===== -->
+      <section class="pj vp mr">
+        <!-- Section Title Start -->
+        <div
+          x-data="{ sectionTitle: `Trusted by Global Brands`, sectionTitleText: `It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using.`}"
+        >
+          <div class="animate_top bb ze rj ki xn vq">
+    <h2
+            x-text="sectionTitle"
+            class="fk vj pr kk wm on/5 gq/2 bb _b"
+    >
+    </h2>
+    <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+</div>
+
+
+        </div>
+        <!-- Section Title End -->
+
+        <div class="bb ze ah ch pm hj xp ki xn 2xl:ud-px-49 bc">
+          <div class="wc rf qn zf cp kq xf wf">
+            <a href="#" class="rc animate_top">
+              <img class="th wl ml il zl om" style="height: 80px; width: 80px" src="{% static 'images/toolsmaverick.png' %}" alt="Clients" />
+            </a>
+            <a href="#" class="rc animate_top">
+              <img class="tk ml il zl om" src="{% static 'images/techaurahub.webp' %}" alt="Clients" />
+            </a>
+
+             <a href="#" class="rc animate_top">
+              <img class="th wl ml il zl om" style="height: 80px; width: 80px" src="{% static 'images/toolsmaverick.png' %}" alt="Clients" />
+            </a>
+            <a href="#" class="rc animate_top">
+              <img class="tk ml il zl om" src="{% static 'images/techaurahub.webp' %}" alt="Clients" />
+            </a>
+             <a href="#" class="rc animate_top">
+              <img class="th wl ml il zl om" style="height: 80px; width: 80px" src="{% static 'images/toolsmaverick.png' %}" alt="Clients" />
+            </a>
+            <a href="#" class="rc animate_top">
+              <img class="tk ml il zl om" src="{% static 'images/techaurahub.webp' %}" alt="Clients" />
+            </a>
+           
+            
+          </div>
+        </div>
+      </section>
+      <!-- ===== Clients End ===== -->
+
+      <!-- ===== Contact Start ===== -->
+      <section id="support" class="i pg fh rm ji gp uq">
+        <!-- Bg Shapes -->
+        <img src="{% static 'images/shape-06.svg' %}" alt="Shape" class="h aa y" />
+        <img src="{% static 'images/shape-03.svg' %}" alt="Shape" class="h ca u" />
+        <img src="{% static 'images/shape-07.svg' %}" alt="Shape" class="h w da ee" />
+        <img src="{% static 'images/shape-12.svg' %}" alt="Shape" class="h p s" />
+        <img src="{% static 'images/shape-13.svg' %}" alt="Shape" class="h r q" />
+
+        <!-- Section Title Start -->
+        <div
+          x-data="{ sectionTitle: `Let’s Stay Connected`, sectionTitleText: `It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using.`}"
+        >
+          <div class="animate_top bb ze rj ki xn vq">
+    <h2
+            x-text="sectionTitle"
+            class="fk vj pr kk wm on/5 gq/2 bb _b"
+    >
+    </h2>
+    <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+</div>
+
+
+        </div>
+        <!-- Section Title End -->
+
+        <div class="i va bb ye ki xn wq jb mo">
+          <div class="tc uf sn tf rn un zf xl:gap-10">
+            <div class="animate_top w-full mn/5 to/3 vk sg hh sm yh rq i pg">
+              <!-- Bg Shapes -->
+              <img src="{% static 'images/shape-03.svg' %}" alt="Shape" class="h la x wd" />
+              <img src="{% static 'images/shape-06.svg' %}" alt="Shape" class="h la ma ne kf" />
+
+              <div class="fb">
+                <h4 class="wj kk wm cc">Email Address</h4>
+                <p><a href="#">awais@toolsmaverick.cloud</a></p>
+              </div>
+              <div class="fb">
+                <h4 class="wj kk wm cc">Office Location</h4>
+                <p>Layyah Pakistan</p>
+              </div>
+              <div class="fb">
+                <h4 class="wj kk wm cc">Phone Number</h4>
+                <p><a href="#">03079098545</a></p>
+              </div>
+              
+
+              <span class="rc nd rh tm lc fb"></span>
+
+              <div>
+                <h4 class="wj kk wm qb">Social Media</h4>
+                <ul class="tc wf fg">
+                 
+                
+                  <li>
+                    <a href="https://www.linkedin.com/in/awais-shakeel-developer/" class="c tc wf xf ie ld rg ml il tl">
+                      <svg class="th lm ml il" width="19" height="18" viewBox="0 0 19 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M4.36198 2.58327C4.36174 3.0695 4.16835 3.53572 3.82436 3.87937C3.48037 4.22301 3.01396 4.41593 2.52773 4.41569C2.0415 4.41545 1.57528 4.22206 1.23164 3.87807C0.887991 3.53408 0.69507 3.06767 0.695313 2.58144C0.695556 2.09521 0.888943 1.62899 1.23293 1.28535C1.57692 0.941701 2.04333 0.748781 2.52956 0.749024C3.01579 0.749267 3.48201 0.942654 3.82566 1.28664C4.1693 1.63063 4.36222 2.09704 4.36198 2.58327ZM4.41698 5.77327H0.750313V17.2499H4.41698V5.77327ZM10.2103 5.77327H6.56198V17.2499H10.1736V11.2274C10.1736 7.87244 14.5461 7.56077 14.5461 11.2274V17.2499H18.167V9.98077C18.167 4.32494 11.6953 4.53577 10.1736 7.31327L10.2103 5.77327Z"
+                          fill=""
+                        />
+                      </svg>
+                    </a>
+                  </li>
+                
+                </ul>
+              </div>
+            </div>
+
+            <div class="animate_top w-full nn/5 vo/3 vk sg hh sm yh tq">
+              <form action="" method="POST">
+                {% csrf_token %}
+                <div class="tc sf yo ap zf ep qb">
+                  <div class="vd to/2">
+                    <label class="rc ac" for="fullname">Full name</label>
+                    <input
+                      type="text"
+                      name="name"
+                      id="fullname"
+                      placeholder="Devid Wonder"
+                      class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 xi mi"
+                    />
+                  </div>
+
+                  <div class="vd to/2">
+                    <label class="rc ac" for="email">Email address</label>
+                    <input
+                      type="email"
+                      name="email"
+                      id="email"
+                      placeholder="example@gmail.com"
+                      class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 xi mi"
+                    />
+                  </div>
+                </div>
+
+
+                 <div class="vd to/2">
+                    <label class="rc ac" for="subject">Subject</label>
+                    <input
+                      type="text"
+                      name="subject"
+                      id="subject"
+                      placeholder="For Website Development query"
+                      class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 xi mi"
+                    />
+                  </div>
+
+                
+
+                <div class="fb" style="margin-top: 10px;">
+                  <label class="rc ac" for="message">Message</label>
+                  <textarea
+                    placeholder="Message"
+                    rows="4"
+                    name="message"
+                    id="message"
+                    class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 ci"
+                  ></textarea>
+                </div>
+
+                <div class="tc xf">
+                  <button type="submit" class="vc rg lk gh ml il hi gi _l">Send Message</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== Contact End ===== -->
+
+      <!-- ===== CTA Start ===== -->
+      <section class="i pg gh ji">
+  <!-- Bg Shape -->
+  <img class="h p q" src="{% static 'images/shape-16.svg' %}" alt="Bg Shape" />
+
+  <div class="bb ye i z-10 ki xn dr">
+    <div class="tc uf sn tn un gg">
+      <div class="animate_left to/2">
+        <h2 class="fk vj zp pr lk ac">
+            Join with 10+ Startups Growing with ASTech360.
+        </h2>
+        <p class="lk">
+            Build Digital Presence of Your Businees With Us.
+        </p>
+      </div>
+      <div class="animate_right bf">
+        <a href="#contact" class="vc ek kk hh rg ol il cm gi hi">
+            Get Started Now
+        </a>
+      </div>
+    </div>
+  </div>
+      </section>
+
+      <!-- ===== CTA End ===== -->
+    </main>
+    <!-- ===== Footer Start ===== -->
+    <footer>
+  <div class="bb ze ki xn 2xl:ud-px-0">
+    <!-- Footer Top -->
+    <div class="ji gp">
+      <div class="tc uf ap gg fp">
+        <div class="animate_top zd/2 to/4">
+            <a href="/" class="site-brand">
+          <img src="{% static 'images/asltd.svg' %}" alt="ASDev360 Logo" class="site-logo">
+          <span class="site-name">ASDev360</span>
+        </a>
+
+          <p class="lc fb">Build Digital Presence of Your Businees With Us.</p>
+
+          <ul class="tc wf cg">
+    
+            <li>
+              <a href="https://www.linkedin.com/in/awais-shakeel-developer/">
+                <svg class="vh ul cl il" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_48_1505)">
+                    <path
+                      d="M6.94 5.00002C6.93974 5.53046 6.72877 6.03906 6.35351 6.41394C5.97825 6.78883 5.46944 6.99929 4.939 6.99902C4.40857 6.99876 3.89997 6.78779 3.52508 6.41253C3.1502 6.03727 2.93974 5.52846 2.94 4.99802C2.94027 4.46759 3.15124 3.95899 3.5265 3.5841C3.90176 3.20922 4.41057 2.99876 4.941 2.99902C5.47144 2.99929 5.98004 3.21026 6.35492 3.58552C6.72981 3.96078 6.94027 4.46959 6.94 5.00002ZM7 8.48002H3V21H7V8.48002ZM13.32 8.48002H9.34V21H13.28V14.43C13.28 10.77 18.05 10.43 18.05 14.43V21H22V13.07C22 6.90002 14.94 7.13002 13.28 10.16L13.32 8.48002Z"
+                      fill=""
+                    />
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_48_1505">
+                      <rect width="24" height="24" fill="white" />
+                    </clipPath>
+                  </defs>
+                </svg>
+              </a>
+            </li>
+          
+          </ul>
+        </div>
+
+        <div class="vd ro tc sf rn un gg vn">
+          <div class="animate_top">
+            <h4 class="kk wm tj ec">Quick Links</h4>
+
+            <ul>
+              <li><a href="#" class="sc xl vb">Home</a></li>
+              <li><a href="#project" class="sc xl vb">Product</a></li>
+              <li><a href="#price" class="sc xl vb">Pricing</a></li>
+            </ul>
+          </div>
+
+          <div class="animate_top">
+            <h4 class="kk wm tj ec">Services</h4>
+
+            <ul>
+              <li><a href="#" class="sc xl vb">Web Development</a></li>
+              <li><a href="#" class="sc xl vb">AI Applications</a></li>
+              <li><a href="#" class="sc xl vb">AI Agents</a></li>
+             
+            </ul>
+          </div>
+
+          <div class="animate_top">
+            <h4 class="kk wm tj ec">Support</h4>
+
+            <ul>
+              <li><a href="mailto:awais@toolsmaverick.cloud" class="sc xl vb">Email</a></li>
+              <li><a href="https://www.linkedin.com/in/awais-shakeel-developer" class="sc xl vb">LinkedIn</a></li>
+            </ul>
+          </div>
+
+          <div class="animate_top">
+            <h4 class="kk wm tj ec">Contact</h4>
+            <p class="ac qe">Email Or Phone</p>
+
+          
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer Top -->
+
+    <!-- Footer Bottom -->
+    <div class="bh ch pm tc uf sf yo wf xf ap cg fp bj">
+      <div class="animate_top">
+        <ul class="tc wf gg">
+          <li><a href="#" class="xl">English</a></li>
+        
+        </ul>
+      </div>
+
+      <div class="animate_top">
+        <p>&copy; 2024 ASTech360. All rights reserved</p>
+      </div>
+    </div>
+    <!-- Footer Bottom -->
+  </div>
+    </footer>
+
+    <!-- ===== Footer End ===== -->
+
+    <!-- ====== Back To Top Start ===== -->
+    <button
+  class="xc wf xf ie ld vg sr gh tr g sa ta _a"
+  @click="window.scrollTo({top: 0, behavior: 'smooth'})"
+  @scroll.window="scrollTop = (window.pageYOffset > 50) ? true : false"
+  :class="{ 'uc' : scrollTop }"
+>
+  <svg class="uh se qd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <path d="M233.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L256 173.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z" />
+  </svg>
+</button>
+
+    <!-- ====== Back To Top End ===== -->
+
+    <script>
+      //  Pricing Table
+      const setup = () => {
+        return {
+          isNavOpen: false,
+
+          billPlan: 'monthly',
+
+          plans: [
+            {
+              name: 'Starter',
+              price: {
+                monthly: 29,
+                annually: 29 * 12 - 199,
+              },
+              features: ['400 GB Storaget', 'Unlimited Photos & Videos', 'Exclusive Support'],
+            },
+            {
+              name: 'Growth Plan',
+              price: {
+                monthly: 59,
+                annually: 59 * 12 - 100,
+              },
+              features: ['400 GB Storaget', 'Unlimited Photos & Videos', 'Exclusive Support'],
+            },
+            {
+              name: 'Business',
+              price: {
+                monthly: 139,
+                annually: 139 * 12 - 100,
+              },
+              features: ['400 GB Storaget', 'Unlimited Photos & Videos', 'Exclusive Support'],
+            },
+          ],
+        };
+      };
+    </script>
+  <script defer src="{% static 'js/bundle.js' %}"></script></body>
+
+  
+    <script>
+document.querySelectorAll('.about-tabs button').forEach(button => {
+    button.addEventListener('click', () => {
+
+        // Remove active state from buttons
+        document.querySelectorAll('.about-tabs button')
+            .forEach(btn => btn.classList.remove('active'));
+
+        // Hide all tab content
+        document.querySelectorAll('.tab-content')
+            .forEach(content => content.classList.remove('active'));
+
+        // Activate clicked button
+        button.classList.add('active');
+
+        // Show related content
+        const tab = button.getAttribute('data-tab');
+        document
+            .querySelector(`.tab-content[data-content="${tab}"]`)
+            .classList.add('active');
+    });
+});
+</script>
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</html>
